@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>A Little World of LAILA</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:#f3eaff;background:radial-gradient(ellipse at 50% 115%,#29356f 0%,#111a42 48%,#070d22 100%);overflow-x:hidden;display:grid;place-items:center;padding:24px;position:relative}
+  .glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 78% 16%,#fff4c933,transparent 18%),radial-gradient(circle at 15% 75%,#8b79d833,transparent 30%)}
+  .glow:before{content:'☾';position:absolute;top:7%;right:12%;font-size:clamp(65px,12vw,110px);color:#fff1c9;text-shadow:0 0 22px #fff0bd,0 0 55px #d7c6ff88;transform:rotate(-18deg)}
+  .glow:after{content:'✦   ·     ✧       ·       ✦       ·    ✧';position:absolute;inset:5% 3%;color:#fff5d6;font-size:clamp(14px,2vw,22px);letter-spacing:22px;line-height:3.5;white-space:pre-wrap;opacity:.8;text-shadow:0 0 10px #fff}
+  .sky-stars{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  .star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px #d9d0ff;animation:twinkle var(--dur) ease-in-out infinite;animation-delay:var(--delay);opacity:.25}
+  @keyframes twinkle{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.5)}}
+  .shooting-star{position:fixed;top:12%;left:-15%;width:110px;height:2px;background:linear-gradient(90deg,transparent,#fff,#d9c7ff,transparent);filter:drop-shadow(0 0 6px #fff);transform:rotate(-25deg);pointer-events:none;z-index:1;animation:shoot 7s ease-in-out infinite}
+  @keyframes shoot{0%,72%{left:-20%;top:12%;opacity:0}75%{opacity:1}88%{left:120%;top:55%;opacity:0}100%{opacity:0}}
+  .butterfly{position:fixed;z-index:1;pointer-events:none;font-size:23px;filter:drop-shadow(0 0 9px #e8bfff);animation:butterflyFloat 12s ease-in-out infinite}
+  @keyframes butterflyFloat{0%{transform:translate(0,20px) rotate(-12deg)}25%{transform:translate(35px,-45px) rotate(12deg)}50%{transform:translate(-5px,-95px) rotate(-8deg)}75%{transform:translate(-38px,-40px) rotate(15deg)}100%{transform:translate(0,20px) rotate(-12deg)}}
+  .petal{position:fixed;top:-30px;font-size:20px;color:#fff1c9;opacity:.7;animation:fall linear infinite;pointer-events:none;text-shadow:0 0 12px #d8d0ff}
+  @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+  .card{position:relative;width:min(680px,100%);padding:clamp(28px,6vw,56px) clamp(22px,6vw,54px);text-align:center;border:1px solid #d9d5ff55;border-radius:30px;background:linear-gradient(145deg,#18234ddd,#111a3ddd);box-shadow:0 22px 70px #0008,0 0 35px #a99be033;backdrop-filter:blur(12px)}
+  .card{display:none;animation:cardReveal 1.1s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes cardReveal{0%{opacity:0;transform:translateY(35px) scale(.94);filter:blur(8px)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+  .card h1{animation:titleGlow 3s ease-in-out infinite}
+  @keyframes titleGlow{0%,100%{text-shadow:0 0 18px #d7a8ff66}50%{text-shadow:0 0 34px #e6baff,0 0 60px #9c82ff88}}
+  .message{animation:softAppear 1.8s .35s both}
+  @keyframes softAppear{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+  .intro{position:relative;z-index:2;width:min(560px,100%);padding:42px 28px;text-align:center;border:1px solid #d9d5ff66;border-radius:28px;background:linear-gradient(145deg,#18234df2,#111a3df2);box-shadow:0 22px 70px #0009,0 0 35px #a99be044;backdrop-filter:blur(12px)}
+  .intro .moon{font-size:58px;color:#fff1c9;text-shadow:0 0 24px #fff0bd;margin-bottom:12px;animation:moonGlow 3s ease-in-out infinite}
+  @keyframes moonGlow{0%,100%{text-shadow:0 0 18px #fff0bd;transform:rotate(-8deg)}50%{text-shadow:0 0 38px #fff,0 0 65px #c9b5ff;transform:rotate(5deg)}}
+  .gift-button{display:block;margin:24px auto 10px;background:transparent;box-shadow:none;padding:0;border-radius:18px}
+  .gift{position:relative;width:126px;height:105px;margin:18px auto 8px;filter:drop-shadow(0 12px 18px #0008);animation:bob 2s ease-in-out infinite}
+  .gift .lid{position:absolute;left:0;top:12px;width:126px;height:27px;border-radius:7px;background:linear-gradient(135deg,#f8c8f2,#a77be0);border:2px solid #f9ddff;z-index:2;transition:transform .55s ease,top .55s ease}
+  .gift .base{position:absolute;left:8px;top:38px;width:110px;height:65px;border-radius:5px 5px 12px 12px;background:linear-gradient(135deg,#9a72df,#6046b0);border:2px solid #e8caff}
+  .gift .ribbon{position:absolute;left:53px;top:13px;width:20px;height:90px;background:linear-gradient(90deg,#ffe6a8,#fff4d2,#e8b9ff);z-index:3;border-radius:3px}
+  .gift .bow{position:absolute;left:42px;top:-4px;width:42px;height:24px;border:7px solid #ffe6a8;border-radius:50% 50% 8px 50%;transform:rotate(22deg);z-index:4}
+  .gift .bow:after{content:'';position:absolute;width:42px;height:24px;border:7px solid #ffe6a8;border-radius:50% 50% 50% 8px;left:17px;top:-7px;transform:rotate(-45deg)}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  .intro.opening .gift .lid{transform:translate(-8px,-38px) rotate(-22deg);top:0}
+  .intro.opening .gift{animation:none}
+  .intro.opening:after{content:'✦  ✧  ✨  ✧  ✦';position:absolute;left:0;right:0;top:53%;font-size:26px;color:#ffe9b8;text-shadow:0 0 18px #fff;animation:giftSpark .65s ease-out both;pointer-events:none}
+  @keyframes giftSpark{from{opacity:0;transform:scale(.3)}55%{opacity:1;transform:scale(1.4)}to{opacity:0;transform:scale(2) translateY(-25px)}}
+  .intro h2{font-weight:normal;font-size:clamp(28px,6vw,42px);color:#f6d9ff;margin:10px 0}
+  .intro p{font:15px/1.7 Arial,sans-serif;color:#d8cffa;margin:14px auto 22px}
+  .open-btn{font-size:14px;padding:15px 28px}
+  .eyebrow{font:600 11px/1.4 Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#d8b9ff}
+  h1{font-size:clamp(42px,9vw,70px);line-height:1;margin:17px 0 8px;color:#f6d9ff;font-weight:normal;text-shadow:0 0 24px #d7a8ff99}
+  .nickname{font:italic 25px Georgia,serif;color:#d7c7ff}
+  .flower{font-size:30px;margin:20px 0}
+  .message{font-size:clamp(17px,3.5vw,20px);line-height:1.85;color:#e6e0fa;margin:22px auto;max-width:510px}
+  .divider{width:90px;height:1px;background:linear-gradient(90deg,transparent,#c9b5ff,transparent);margin:25px auto}
+  .note{font:13px/1.7 Arial,sans-serif;color:#c2b8e8;letter-spacing:.4px}
+  button{border:0;border-radius:999px;padding:13px 23px;margin:8px 5px;background:linear-gradient(120deg,#9274d8,#c18bd7);color:white;font:600 13px Arial,sans-serif;letter-spacing:.5px;cursor:pointer;box-shadow:0 8px 22px #b995ce55;transition:transform .2s}
+  button:hover{transform:translateY(-2px)}
+  #musicStatus{font:12px Arial,sans-serif;color:#c2b8e8;margin-top:9px;min-height:16px}
+  .footer{font:italic 14px Georgia,serif;color:#d8c5f2;margin-top:25px}
+  .surprise-gift-button{display:flex;flex-direction:column;align-items:center;gap:8px;margin:22px auto 12px;padding:12px 24px;background:transparent;box-shadow:none;border:1px solid #d9b8ff66;border-radius:22px}
+  .surprise-gift-button .gift{transform:scale(.72);transform-origin:center;margin:0 auto -8px}
+  .surprise-gift-button:hover .gift{animation:giftWiggle .55s ease-in-out}
+  @keyframes giftWiggle{0%,100%{transform:scale(.72) rotate(0)}25%{transform:scale(.76) rotate(-7deg)}50%{transform:scale(.76) rotate(7deg)}75%{transform:scale(.74) rotate(-4deg)}}
+  .music-controls{display:flex;flex-direction:column;align-items:center;gap:5px;margin:28px auto 0;padding-top:18px;border-top:1px solid #d9d5ff33}
+  .music-controls button{background:linear-gradient(120deg,#53618e,#7772b5);box-shadow:0 5px 16px #1119}
+  .gift-page{display:none;position:relative;z-index:2;width:min(680px,100%);padding:clamp(30px,6vw,58px) 24px;text-align:center;border:1px solid #d9d5ff66;border-radius:30px;background:linear-gradient(145deg,#18234ddd,#111a3ddd);box-shadow:0 22px 70px #0008,0 0 35px #a99be055;backdrop-filter:blur(12px);animation:cardReveal 1s both}
+  .gift-page h2{font-size:clamp(30px,7vw,48px);font-weight:normal;color:#f6d9ff;text-shadow:0 0 25px #d7a8ff99}
+  .gift-page p{font:17px/1.9 Arial,sans-serif;color:#e6e0fa;max-width:510px;margin:18px auto}
+  .big-heart{font-size:58px;filter:drop-shadow(0 0 18px #f4b8ff);animation:heartBeat 1.8s ease-in-out infinite}
+  @keyframes heartBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
+  @media(prefers-reduced-motion:reduce){.petal{animation:none}}
+</style>
+</head>
+<body>
+<div class="glow"></div><div class="sky-stars" id="skyStars"></div><div class="shooting-star"></div>
+<section class="intro" id="intro"><div class="moon">☾</div><div class="eyebrow">A little gift is waiting for you</div><h2>For LAILA ✨</h2><p>Tap the gift to open your little surprise.</p><button class="gift-button" id="openSurprise" type="button" aria-label="Open your gift"><div class="gift"><div class="lid"></div><div class="base"></div><div class="ribbon"></div><div class="bow"></div></div><span class="open-btn">Tap to Open Your Gift 💌</span></button></section>
+<main class="card" id="mainCard">
+  <div class="eyebrow">A little surprise made with friendship</div>
+  <h1>LAILA</h1>
+  <div class="nickname">known as LILY 🌷</div>
+  <div class="flower">🦋 ✨ 🌸</div>
+  <div class="divider"></div>
+  <p class="message">
+    Lily, kuch log life mein achanak aate hain aur apni presence se har din ko special bana dete hain. Tum unhi logon mein se ho.<br><br>
+    Hamesha khush rehna, apni smile kabhi mat khona. May your days be full of happiness, little surprises and beautiful memories.<br><br>
+    Distance ho ya busy days, true friendship hamesha dil mein apni jagah rakhti hai. Thank you for being such a wonderful friend! 💗
+  </p>
+  <div class="divider"></div>
+  <p class="note">A small reminder: You are appreciated more than you know.</p>
+  <div class="footer" id="extra">Made just to make you smile, LILY. 💕</div>
+  <button class="surprise-gift-button" id="surpriseBtn" type="button" aria-label="Open one more surprise"><div class="gift"><div class="lid"></div><div class="base"></div><div class="ribbon"></div><div class="bow"></div></div><span>🎁 One More Surprise ✨</span></button>
+  <div class="music-controls"><button id="musicBtn" type="button">♫ Play soft music</button><div id="musicStatus" aria-live="polite">Music is off — tap play whenever you like.</div></div>
+</main>
+<section class="gift-page" id="giftPage"><div class="eyebrow">A second little surprise</div><div class="big-heart">💝</div><h2>For you, LILY!</h2><p>Never forget how wonderful you are. May your life always be filled with peaceful nights, happy moments, kind people and countless reasons to smile.</p><p>Thank you for being a lovely friend. Keep shining, keep smiling, and never stop being YOU. 🌙✨</p><div class="flower">🦋 🌷 ⭐</div><button id="backBtn" type="button">← Back to friendship page</button></section>
+<script>
+  // Gentle original synthesized melody; browser permits it after the visitor taps the gift.
+  let audioCtx=null, timer=null, noteIndex=0, playing=false;
+  const notes=[523.25,659.25,783.99,659.25,587.33,698.46,783.99,698.46];
+  function playNote(){
+    if(!audioCtx || !playing) return;
+    const osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
+    osc.type='sine'; osc.frequency.value=notes[noteIndex%notes.length];
+    gain.gain.setValueAtTime(0.0001,audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.045,audioCtx.currentTime+0.08);
+    gain.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+0.65);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime+0.7);
+    noteIndex++;
+  }
+  const musicBtn=document.getElementById('musicBtn');
+  async function startMusic(){
+    if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==='suspended') await audioCtx.resume();
+    if(!playing){playing=true;playNote();timer=setInterval(playNote,760);musicBtn.textContent='Ⅱ Pause music';document.getElementById('musicStatus').textContent='A soft little melody for you 🎶';}
+  }
+  document.getElementById('openSurprise').addEventListener('click',async()=>{
+    const intro=document.getElementById('intro');
+    intro.classList.add('opening');
+    await startMusic();
+    setTimeout(()=>{intro.style.display='none';document.getElementById('mainCard').style.display='block';},650);
+  });
+  musicBtn.addEventListener('click',async()=>{
+    if(!playing){await startMusic();}
+    else{playing=false;clearInterval(timer);musicBtn.textContent='♫ Play soft music';document.getElementById('musicStatus').textContent='Music paused.';}
+  });
+  document.getElementById('surpriseBtn').addEventListener('click',()=>{
+    const btn=document.getElementById('surpriseBtn');
+    btn.classList.add('opening');
+    const lid=btn.querySelector('.lid');
+    lid.style.transform='translate(-8px,-38px) rotate(-22deg)';
+    setTimeout(()=>{
+      document.getElementById('mainCard').style.display='none';
+      document.getElementById('giftPage').style.display='block';
+      window.scrollTo({top:0,behavior:'smooth'});
+      btn.classList.remove('opening');
+      lid.style.transform='';
+    },600);
+  });
+  document.getElementById('backBtn').addEventListener('click',()=>{
+    document.getElementById('giftPage').style.display='none';
+    document.getElementById('mainCard').style.display='block';
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+  // Extra dreamy night-sky details: twinkling stars and drifting butterflies.
+  const starLayer=document.getElementById('skyStars');
+  for(let i=0;i<75;i++){const star=document.createElement('i');star.className='star';star.style.left=(Math.random()*100)+'%';star.style.top=(Math.random()*100)+'%';star.style.setProperty('--dur',(2+Math.random()*4)+'s');star.style.setProperty('--delay',(-Math.random()*5)+'s');starLayer.appendChild(star);}
+  ['🦋','✧','🦋'].forEach((symbol,i)=>{const b=document.createElement('div');b.className='butterfly';b.textContent=symbol;b.style.left=(12+i*36)+'%';b.style.top=(35+i*17)+'%';b.style.animationDelay=(-i*3)+'s';b.style.animationDuration=(11+i*2)+'s';document.body.appendChild(b);});
+  const symbols=['✦','✧','⋆','☄'];
+  for(let i=0;i<17;i++){
+    const p=document.createElement('div');p.className='petal';p.textContent=symbols[i%symbols.length];
+    p.style.left=(Math.random()*100)+'%';p.style.animationDuration=(9+Math.random()*12)+'s';p.style.animationDelay=(-Math.random()*18)+'s';p.style.fontSize=(13+Math.random()*13)+'px';document.body.appendChild(p);
+  }
+</script>
+</body>
+</html>
